@@ -13,7 +13,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       enabled: true,
-      all: true,
+      // NOTE: `all: true` was removed from CoverageOptions in Vitest 5.
       include: ['src/**/*.{ts,tsx}'],
       exclude: [
         'src/vite-env.d.ts',

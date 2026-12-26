@@ -1,8 +1,6 @@
 /* eslint-disable class-methods-use-this */
 import { IGameState } from '../interfaces/IGameState';
 import { ISaveFile } from '../interfaces/ISaveFile';
-import { IUnitState } from '../interfaces/IUnitState';
-import { IVector } from '../interfaces/IVector';
 import { IWorldStateSave } from '../interfaces/IWorldStateSave';
 import { WorldState } from '../interfaces/WorldState';
 import { IUnitShorthand, Unit } from '../models/Unit';
@@ -33,7 +31,7 @@ export class DataStorage {
       framePositionY: gameState.framePositionY,
       worldSideSize: gameState.worldSquareSide,
       lastUnitId: gameState.lastUnitId,
-      worldSate: this.convertWorldStateToSave(gameState),
+      worldState: this.convertWorldStateToSave(gameState),
     };
     console.error(saveObject);
     return JSON.stringify(saveObject);
@@ -65,9 +63,9 @@ export class DataStorage {
               unitDecalColor: u.s.d,
               flameSustainability: u.s.s,
               fireHP: u.s.j,
-            } as IUnitState;
+            };
 
-            const vector = u.v ? ({ startPoint: u.v.s, endPoint: u.v.e } as IVector) : null;
+            const vector = u.v ? ({ startPoint: u.v.s, endPoint: u.v.e }) : null;
 
             const unit = new Unit(u.n, vector, u.i, state);
             newWorldState[parseInt(keyX, 10)][parseInt(keyY, 10)] = unit;
@@ -78,12 +76,12 @@ export class DataStorage {
     return newWorldState;
   }
 
-  deserializeAnLoadFromFile(file: string) {
+  deserializeAndLoadFromFile(file: string) {
     const saveObject = JSON.parse(file) as ISaveFile;
     if (file && file[0] === '{') {
       const saveObjectKeysNumber = Object.keys(saveObject).length;
       if (saveObject && saveObjectKeysNumber > 0) {
-        if (saveObject.worldSate) {
+        if (saveObject.worldState) {
           return {
             frameWidth: saveObject.frameWidth,
             frameHeight: saveObject.frameHeight,
@@ -91,7 +89,7 @@ export class DataStorage {
             framePositionY: saveObject.framePositionY,
             worldSquareSide: saveObject.worldSideSize,
             lastUnitId: saveObject.lastUnitId,
-            gameWorldState: this.convertSaveToWorldState(saveObject.worldSate, saveObject.worldSideSize),
+            gameWorldState: this.convertSaveToWorldState(saveObject.worldState, saveObject.worldSideSize),
           } as IGameState;
         }
       }
@@ -106,7 +104,7 @@ export class DataStorage {
   loadFromLocalStorage() {
     const src = localStorage.getItem('pws-save');
     if (src) {
-      return this.deserializeAnLoadFromFile(src);
+      return this.deserializeAndLoadFromFile(src);
     }
     return null;
   }

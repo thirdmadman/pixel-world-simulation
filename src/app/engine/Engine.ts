@@ -123,7 +123,7 @@ export class Engine {
       lastCursorPosition: this.lastCursorPosition,
       lastUnitId: this.lastUnitId,
       gameWorldState: this.gameWorldState,
-    } as IGameState;
+    };
   }
 
   setIsPause(isPause: boolean) {
@@ -314,7 +314,7 @@ export class Engine {
     for (let y = framePositionY; y < framePositionY + frameHeight; y += 1) {
       for (let x = framePositionX; x < framePositionX + frameWidth; x += 1) {
         if (this.gameWorldState[x][y] === undefined) {
-          this.gameWorldState[x][y] = null; // This is dirty hack.
+          this.gameWorldState[x][y] = null; // This is a dirty hack.
         }
         if (this.gameWorldState[x][y] !== null) {
           let newColor: null | number = null;
@@ -407,7 +407,7 @@ export class Engine {
     this.lastUnitId += 1;
     const unit = new Unit(unitType, unitVector, this.lastUnitId);
     if (state) {
-      const newState = { ...unit.unitState, ...state } as IUnitState;
+      const newState = { ...unit.unitState, ...state };
       unit.unitState = newState;
     }
 

@@ -1,5 +1,5 @@
 /* eslint-disable no-bitwise */
-import { bench, describe } from 'vitest';
+import { describe, it } from 'vitest';
 import { getRandomInt, mixColors } from '../../../src/app/utils/utils';
 
 const createArrayOfColors = (colorsNumber: number) => {
@@ -22,23 +22,33 @@ const array100000 = createArrayOfColors(100000);
 const array1000000 = createArrayOfColors(1000000);
 
 describe('array', () => {
-  bench('100', () => {
-    array100.reduce((prev, acc) => mixColors(acc, prev) as number);
+  it('100', async ({ bench }) => {
+    await bench('100', () => {
+      array100.reduce((prev, acc) => mixColors(acc, prev) as number);
+    }).run();
   });
 
-  bench('1000', () => {
-    array1000.reduce((prev, acc) => mixColors(acc, prev) as number);
+  it('1000', async ({ bench }) => {
+    await bench('1000', () => {
+      array1000.reduce((prev, acc) => mixColors(acc, prev) as number);
+    }).run();
   });
 
-  bench('10000', () => {
-    array10000.reduce((prev, acc) => mixColors(acc, prev) as number);
+  it('10000', async ({ bench }) => {
+    await bench('10000', () => {
+      array10000.reduce((prev, acc) => mixColors(acc, prev) as number);
+    }).run();
   });
 
-  bench('100000', () => {
-    array100000.reduce((prev, acc) => mixColors(acc, prev) as number);
+  it('100000', async ({ bench }) => {
+    await bench('100000', () => {
+      array100000.reduce((prev, acc) => mixColors(acc, prev) as number);
+    }).run();
   });
 
-  bench('1000000', () => {
-    array1000000.reduce((prev, acc) => mixColors(acc, prev) as number);
+  it('1000000', async ({ bench }) => {
+    await bench('1000000', () => {
+      array1000000.reduce((prev, acc) => mixColors(acc, prev) as number);
+    }).run();
   });
 });

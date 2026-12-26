@@ -73,7 +73,7 @@ export class InputController {
         const cursorPosition = {
           x: (e.clientX - rect.left),
           y: (e.clientY - rect.top),
-        } as IPoint;
+        };
         this.setCursorPosition(cursorPosition);
       },
       false,

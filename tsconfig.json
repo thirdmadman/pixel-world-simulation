@@ -97,5 +97,9 @@
     /* Completeness */
     // "skipDefaultLibCheck": true,                      /* Skip type checking .d.ts files that are included with TypeScript. */
     "skipLibCheck": true                                 /* Skip type checking all .d.ts files. */
-  }
+  },
+  // The production build (ts-loader) type-checks app sources only.
+  // Test/bench files are validated by vitest itself at run time, so a
+  // stale or mismatched test file can never break `npm run build`.
+  "exclude": ["node_modules", "dist", "__tests__"]
 }

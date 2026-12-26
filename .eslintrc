@@ -3,12 +3,24 @@
     "browser": true,
     "es2021": true
   },
-  "extends": ["airbnb", "airbnb-typescript/base", "eslint:recommended", "plugin:@typescript-eslint/recommended", "plugin:@typescript-eslint/recommended-requiring-type-checking"],
+  "extends": ["airbnb", "eslint:recommended", "plugin:@typescript-eslint/recommended", "plugin:@typescript-eslint/recommended-requiring-type-checking"],
   "parser": "@typescript-eslint/parser",
   "parserOptions": {
     "project": "./tsconfig.json"
   },
   "plugins": ["@typescript-eslint", "import"],
+  "settings": {
+    "import/parsers": {
+      "@typescript-eslint/parser": [".ts", ".tsx", ".d.ts"]
+    },
+    "import/resolver": {
+      "node": {
+        "extensions": [".mjs", ".js", ".json", ".ts", ".d.ts"]
+      }
+    },
+    "import/extensions": [".js", ".mjs", ".jsx", ".ts", ".tsx", ".d.ts"],
+    "import/external-module-folders": ["node_modules", "node_modules/@types"]
+  },
   "rules": {
     "no-inferrable-types": "off",
     "no-plusplus": "off",
@@ -21,14 +33,18 @@
         "SwitchCase": 1
       }
     ],
-    "@typescript-eslint/indent": [
-      "warn",
-      2,
+    "import/prefer-default-export": "off",
+    "import/extensions": [
+      "error",
+      "ignorePackages",
       {
-        "SwitchCase": 1
+        "js": "never",
+        "mjs": "never",
+        "jsx": "never",
+        "ts": "never",
+        "tsx": "never"
       }
     ],
-    "import/prefer-default-export": "off",
     "no-param-reassign": [
       "error",
       {
@@ -36,6 +52,16 @@
       }
     ]
   },
+  "overrides": [
+    {
+      "files": ["*.ts", "*.tsx"],
+      "rules": {
+        "import/named": "off",
+        "import/no-named-as-default-member": "off",
+        "import/no-unresolved": "off"
+      }
+    }
+  ],
   "ignorePatterns": ["*config.js"],
   "globals": {
     "window": true,

@@ -7,5 +7,5 @@ export interface ISaveFile {
   framePositionY: number;
   worldSideSize: number;
   lastUnitId: number;
-  worldSate: IWorldStateSave;
+  worldState: IWorldStateSave;
 }

@@ -42,11 +42,11 @@ export class PhysicEngine {
       const tmp = currentWorld[xDist][yDist];
       currentWorld[xDist][yDist] = currentWorld[xSrc][ySrc];
       if (currentWorld[xDist][yDist]) {
-        currentWorld[xDist][yDist]!.isUpdated = isUpdated;
+        currentWorld[xDist][yDist].isUpdated = isUpdated;
       }
       currentWorld[xSrc][ySrc] = tmp;
       if (currentWorld[xSrc][ySrc]) {
-        currentWorld[xSrc][ySrc]!.isUpdated = isUpdated;
+        currentWorld[xSrc][ySrc].isUpdated = isUpdated;
       }
     };
 
@@ -93,7 +93,7 @@ export class PhysicEngine {
         return;
       }
 
-      const isLiquid = currentWorld[xDist][yDist]!.getUnitType().unitIsLiquid;
+      const isLiquid = currentWorld[xDist][yDist].getUnitType().unitIsLiquid;
 
       const isDisplaced = displaceLiquidOrGasUnit(xDist, yDist, isLiquid);
       if (isDisplaced) {
@@ -245,7 +245,7 @@ export class PhysicEngine {
 
     const processWater = (x: number, y: number) => {
       const isLeftFree = x > 0 && !currentWorld[x - 1][y];
-      const isLeftUpdated = x > 0 && !isLeftFree && !isLeftFree && currentWorld[x - 1][y]?.isUpdated;
+      const isLeftUpdated = x > 0 && !isLeftFree && currentWorld[x - 1][y]?.isUpdated;
       const isLeftLessDense = x > 0 && !isLeftFree
         && currentWorld[x - 1][y]?.getUnitType().unitIsLiquid
         && currentWorld[x - 1][y]!.getUnitType().unitDensity < currentWorld[x][y]!.getUnitType().unitDensity;
@@ -354,7 +354,7 @@ export class PhysicEngine {
         return;
       }
 
-      if (currentWorld[xNeighbor][yNeighbor]!.unitState.unitIsOnFire) {
+      if (currentWorld[xNeighbor][yNeighbor].unitState.unitIsOnFire) {
         return;
       }
 
@@ -371,7 +371,7 @@ export class PhysicEngine {
       const random = getRandomInt(0, 1000);
       const prob = (currentWorld[xNeighbor][yNeighbor]?.getUnitType().unitDefaultFlameSustainability || 0);
       if (random >= prob) {
-        currentWorld[xNeighbor][yNeighbor]!.unitState.unitIsOnFire = true;
+        currentWorld[xNeighbor][yNeighbor].unitState.unitIsOnFire = true;
       }
     };
 
@@ -445,7 +445,7 @@ export class PhysicEngine {
 
     const processUnit = (x: number, y: number) => {
       if (currentWorld[x][y] != null) {
-        if (currentWorld[x][y] && currentWorld[x][y]?.unitState && currentWorld[x][y]!.unitState.unitHealth <= 0) {
+        if (currentWorld[x][y] && currentWorld[x][y]?.unitState && currentWorld[x][y].unitState.unitHealth <= 0) {
           const transformations = currentWorld[x][y]?.getUnitType().unitTransformations;
 
           currentWorld[x][y] = null;
@@ -462,11 +462,14 @@ export class PhysicEngine {
 
         if (
           currentWorld[x][y] && currentWorld[x][y]?.getUnitType().unitIsFlammable
-          && currentWorld[x][y]?.unitState && currentWorld[x][y]!.unitState.fireHP <= 0
+          && currentWorld[x][y]?.unitState && currentWorld[x][y].unitState.fireHP <= 0
         ) {
+          // Read transformations BEFORE nulling the cell — reading a nulled cell
+          // always yielded undefined, making the toDestroy emission dead code.
+          const transformations = currentWorld[x][y]?.getUnitType().unitTransformations;
+
           currentWorld[x][y] = null;
 
-          const transformations = currentWorld[x][y]?.getUnitType().unitTransformations;
           if (!transformations || !transformations.toDestroy) {
             return;
           }

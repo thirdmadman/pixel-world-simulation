@@ -81,7 +81,7 @@ export class Unit {
       unit.v = {
         s: this.unitVelocityVector.startPoint,
         e: this.unitVelocityVector.endPoint,
-      } as IVectorShorthand;
+      };
     }
 
     return unit;
